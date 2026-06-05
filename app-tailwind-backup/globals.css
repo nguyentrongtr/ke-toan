@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:      #0b0f1a;
+    --bg2:     #111827;
+    --bg3:     #1a2235;
+    --bg4:     #212d42;
+    --border:  rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text:    #e8edf5;
+    --text2:   #8fa0bc;
+    --text3:   #5a6b85;
+    --accent:  #3b82f6;
+    --accent2: #60a5fa;
+    --green:   #10b981;
+    --green2:  #34d399;
+    --red:     #ef4444;
+    --red2:    #f87171;
+    --yellow:  #f59e0b;
+    --purple:  #8b5cf6;
+    --cyan:    #06b6d4;
+    --orange:  #f97316;
+    --nav-h:   52px;
+    --bottom-h:68px;
+    --font:    'Be Vietnam Pro', sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Global Scrollbar Customization */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--bg4);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg4) transparent;
+  }
+}
+
+/* Canvas background custom styling for login screen */
+#bgCanvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+
+/* Dynamic overlays toggled by runtime scripts (.classList.add('open')) */
+.popup-overlay.open, .overlay.open {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+.popup-panel.open, .popup.open {
+  transform: scale(1) !important;
+}
+
+/* Active tab states toggled by runtime scripts (.classList.add('active')) */
+.chart-tab.active {
+  background-color: var(--bg4) !important;
+  color: var(--text2) !important;
+}
+.sb-item.active {
+  background-color: rgba(59, 130, 246, 0.12) !important;
+  color: var(--accent2) !important;
+  font-weight: 600 !important;
+}
+.nav-item.active {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  color: var(--accent2) !important;
+}
+
+/* Dynamic state classes */
+.active-adj {
+  background: rgba(16, 185, 129, 0.12) !important;
+  color: var(--green2) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+.active-cor {
+  background: rgba(249, 115, 22, 0.12) !important;
+  color: var(--orange) !important;
+  border-color: rgba(249, 115, 22, 0.35) !important;
+}
+.active-tg {
+  background: rgba(139, 92, 246, 0.12) !important;
+  color: var(--purple) !important;
+  border-color: rgba(139, 92, 246, 0.35) !important;
+}
+.show {
+  display: block !important;
+}
+.disabled {
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+}
+
+/* Dynamic elements injected by runtime scripts */
+.pp-td-input {
+  width: 100%;
+  height: 26px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text);
+  padding: 0 8px;
+  outline: none;
+  transition: all 0.1s;
+}
+.pp-td-input:focus {
+  border-color: rgba(59, 130, 246, 0.4) !important;
+  background-color: rgba(0, 0, 0, 0.2) !important;
+}
+.pp-td-input.mono {
+  font-family: var(--mono);
+}
+
+.pp-td-select {
+  width: 100%;
+  height: 26px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text);
+  padding: 0 6px;
+  outline: none;
+  transition: all 0.1s;
+}
+.pp-td-select:focus {
+  border-color: rgba(59, 130, 246, 0.4) !important;
+  background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+.pp-row-del {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text3);
+  cursor: pointer;
+  border: none;
+  font-size: 12px;
+  background: transparent;
+  transition: colors 0.1s;
+}
+.pp-row-del:hover {
+  color: var(--red) !important;
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Dynamic trigger buttons in navbar */
+.pp-trigger-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.1));
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34d399;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s;
+}
+.pp-trigger-btn:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(59, 130, 246, 0.2)) !important;
+  border-color: rgba(16, 185, 129, 0.5) !important;
+}
+
+.pc-trigger-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(239, 68, 68, 0.15));
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  color: var(--red2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s;
+}
+.pc-trigger-btn:hover {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.3), rgba(239, 68, 68, 0.22)) !important;
+  border-color: rgba(249, 115, 22, 0.55) !important;
+}

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kế toán Báo chí — Đăng nhập</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0b0f1a;
+  --bg2:     #111827;
+  --bg3:     #1a2235;
+  --bg4:     #212d42;
+  --border:  rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text:    #e8edf5;
+  --text2:   #8fa0bc;
+  --text3:   #5a6b85;
+  --accent:  #3b82f6;
+  --accent2: #60a5fa;
+  --green:   #10b981;
+  --green2:  #34d399;
+  --red:     #ef4444;
+  --yellow:  #f59e0b;
+  --cyan:    #06b6d4;
+  --purple:  #8b5cf6;
+  --nav-h:   52px;
+  --font:    'Be Vietnam Pro', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+}
+#bgCanvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+nav {
+  height: var(--nav-h);
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 16px; gap: 4px;
+  flex-shrink: 0; position: relative; z-index: 100;
+}
+.nav-logo { display: flex; align-items: center; gap: 8px; margin-right: 20px; text-decoration: none; }
+.nav-logo-icon {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: #fff; letter-spacing: -0.5px;
+}
+.nav-logo-text { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.1; }
+.nav-logo-sub  { font-size: 9px; font-weight: 400; color: var(--text3); letter-spacing: 0.5px; }
+.nav-sep       { width: 1px; height: 24px; background: var(--border); margin: 0 8px; }
+.nav-spacer    { flex: 1; }
+.nav-right     { display: flex; align-items: center; gap: 8px; }
+.nav-btn {
+  width: 30px; height: 30px; border-radius: 6px;
+  background: var(--bg3); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: default; color: var(--text3); font-size: 14px;
+}
+.nav-tag {
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.8px;
+  background: rgba(59,130,246,0.1); color: var(--text3);
+  border: 1px solid rgba(59,130,246,0.2);
+  padding: 2px 8px; border-radius: 4px;
+}
+.main { flex: 1; position: relative; z-index: 1; overflow: hidden; }
+.watermark {
+  position: absolute; top: 44%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center; pointer-events: none; user-select: none; z-index: 2;
+}
+.wm-eyebrow { font-family: var(--mono); font-size: 10px; color: var(--text3); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px; }
+.wm-title   { font-family: var(--mono); font-size: 36px; font-weight: 400; color: rgba(59,130,246,0.18); letter-spacing: 10px; text-transform: uppercase; line-height: 1; }
+.wm-sub     { font-family: var(--mono); font-size: 10px; color: rgba(90,107,133,0.45); letter-spacing: 3px; margin-top: 10px; }
+.wm-rule    { width: 160px; height: 1px; margin: 14px auto; background: linear-gradient(90deg, transparent, rgba(59,130,246,0.25), transparent); }
+.wm-ver     { font-family: var(--mono); font-size: 9px; color: rgba(90,107,133,0.3); letter-spacing: 1px; }
+.login-win  { position: absolute; bottom: 28px; right: 28px; z-index: 20; width: 308px; }
+.win-shell  {
+  background: var(--bg2); border: 1px solid var(--border2); border-radius: 8px; overflow: hidden;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.7), 0 0 0 1px rgba(59,130,246,0.08);
+}
+.win-bar {
+  height: 24px; background: #00008b;
+  border-bottom: 1px solid rgba(96,165,250,0.2);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 8px; cursor: default; user-select: none;
+}
+.win-bar-title {
+  font-family: var(--mono); font-size: 10px; color: #fff; letter-spacing: 0.8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.win-bar-title::before { content: '▪'; color: var(--accent2); font-size: 8px; }
+.win-bar-ctrls { display: flex; gap: 3px; }
+.win-ctrl {
+  width: 13px; height: 13px; border-radius: 2px;
+  background: var(--bg4); border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 7px; color: var(--text3); cursor: pointer;
+  transition: background 0.1s;
+}
+.win-ctrl:hover { background: var(--bg3); color: var(--text); }
+.win-body   { padding: 16px; overflow: hidden; }
+.field-row  { margin-bottom: 12px; }
+.field-label {
+  font-family: var(--mono); font-size: 9px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--text3);
+  margin-bottom: 5px; display: flex; align-items: center; gap: 5px;
+}
+.field-key  { color: var(--accent2); opacity: 0.65; font-size: 8px; }
+.field-input-wrap { position: relative; }
+.field-input-arrow {
+  position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+  font-family: var(--mono); font-size: 10px; color: var(--text3); pointer-events: none;
+}
+.field-input {
+  width: 100%; height: 28px; background: #060a14;
+  border: 1px solid rgba(59,130,246,0.25); border-radius: 4px;
+  color: #7dd3fc; font-family: var(--mono); font-size: 12px;
+  padding: 0 8px 0 22px; outline: none; caret-color: #7dd3fc;
+  letter-spacing: 0.5px; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field-input::placeholder { color: rgba(96,165,250,0.2); font-size: 11px; }
+.field-input:focus { border-color: rgba(59,130,246,0.6); box-shadow: 0 0 0 2px rgba(59,130,246,0.08); }
+.win-sep    { height: 1px; background: var(--border); margin: 14px 0; }
+.otp-section { display: none; margin-bottom: 14px; }
+.otp-section.show { display: block; }
+.otp-label {
+  font-family: var(--mono); font-size: 9px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--text3);
+  margin-bottom: 6px; display: flex; align-items: center; gap: 5px;
+}
+.otp-cells  { display: flex; gap: 5px; width: 100%; box-sizing: border-box; }
+.otp-cell {
+  flex: 1; min-width: 0; height: 32px; background: #060a14;
+  border: 1px solid rgba(245,158,11,0.25); border-radius: 4px;
+  color: var(--yellow); font-family: var(--mono); font-size: 15px;
+  font-weight: 500; text-align: center; outline: none; caret-color: var(--yellow);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.otp-cell:focus { border-color: rgba(245,158,11,0.6); box-shadow: 0 0 0 2px rgba(245,158,11,0.07); }
+.win-msg { font-family: var(--mono); font-size: 9.5px; padding: 5px 8px; border-radius: 4px; margin-bottom: 12px; display: none; line-height: 1.5; }
+.win-msg.show { display: block; }
+.win-msg.err  { background: rgba(239,68,68,0.08); border-left: 2px solid var(--red); color: #fca5a5; }
+.win-msg.ok   { background: rgba(6,182,212,0.07); border-left: 2px solid var(--cyan); color: #67e8f9; }
+.win-prog      { height: 2px; background: var(--bg4); border-radius: 2px; margin-bottom: 14px; display: none; }
+.win-prog.show { display: block; }
+.win-prog-fill { height: 100%; width: 0%; border-radius: 2px; background: var(--accent); transition: width 0.35s ease; }
+.win-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.btn { height: 30px; padding: 0 12px; border-radius: 6px; font-size: 12px; font-weight: 500; font-family: var(--font); cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: all 0.15s; }
+.btn-ghost   { background: var(--bg3); color: var(--text2); border: 1px solid var(--border); }
+.btn-ghost:hover { color: var(--text); border-color: var(--border2); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #2563eb; }
+.btn-primary:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; pointer-events: none; }
+.win-hint { font-family: var(--mono); font-size: 9px; color: var(--text3); text-align: center; margin-top: 10px; letter-spacing: 0.2px; }
+.win-hint span { color: var(--accent2); opacity: 0.6; }
+.statusbar { height: 28px; background: var(--bg2); border-top: 1px solid var(--border); display: flex; align-items: center; padding: 0 16px; gap: 0; flex-shrink: 0; position: relative; z-index: 100; }
+.sb-seg { font-family: var(--mono); font-size: 10px; color: var(--text3); padding: 0 12px; border-right: 1px solid var(--border); display: flex; align-items: center; gap: 5px; height: 100%; }
+.sb-seg:first-child { padding-left: 0; }
+.sb-seg:last-child  { border-right: none; margin-left: auto; padding-right: 0; }
+.sb-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 4px var(--green);} 50%{opacity:0.4;box-shadow:none;} }
+.sb-accent { color: var(--text2); }
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">KT</div>
+    <div>
+      <div class="nav-logo-text">Kế toán Báo chí</div>
+      <div class="nav-logo-sub">TT24/2024/TT-BTC</div>
+    </div>
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-tag">ĐĂNG NHẬP HỆ THỐNG</span>
+  <div class="nav-spacer"></div>
+  <div class="nav-right">
+    <div class="nav-btn">?</div>
+  </div>
+</nav>
+
+<div class="main">
+  <div class="watermark">
+    <div class="wm-eyebrow">Bộ Tài Chính — Thông tư 24/2024/TT-BTC</div>
+    <div class="wm-title">KẾ TOÁN</div>
+    <div class="wm-title" style="font-size:18px;letter-spacing:12px;color:rgba(59,130,246,0.1);margin-top:4px;">BÁO CHÍ</div>
+    <div class="wm-rule"></div>
+    <div class="wm-sub">Hệ thống kế toán nội bộ — Đơn vị sự nghiệp loại I</div>
+    <div class="wm-ver" style="margin-top:6px;">v2.4.0 · Microservice · PostgreSQL · RabbitMQ</div>
+  </div>
+
+  <div class="login-win" id="loginWin">
+    <div class="win-shell">
+      <div class="win-bar">
+        <div class="win-bar-title">Đăng nhập</div>
+        <div class="win-bar-ctrls">
+          <div class="win-ctrl">_</div>
+          <div class="win-ctrl">□</div>
+          <div class="win-ctrl" onclick="document.getElementById('loginWin').style.opacity='0.25'">✕</div>
+        </div>
+      </div>
+      <div class="win-body">
+        <div id="loginFields">
+          <div class="field-row">
+            <div class="field-label"><span class="field-key">[F1]</span> Tên đăng nhập</div>
+            <div class="field-input-wrap">
+              <span class="field-input-arrow">›</span>
+              <input id="inp-user" class="field-input" type="text" autocomplete="off" spellcheck="false" placeholder="username" />
+            </div>
+          </div>
+          <div class="field-row" style="margin-bottom:0">
+            <div class="field-label"><span class="field-key">[F2]</span> Mật khẩu</div>
+            <div class="field-input-wrap">
+              <span class="field-input-arrow">›</span>
+              <input id="inp-pass" class="field-input" type="password" autocomplete="off" placeholder="••••••••" />
+            </div>
+          </div>
+        </div>
+        <div class="win-sep"></div>
+        <div class="otp-section" id="otpSection">
+          <div class="otp-label"><span class="field-key">[F3]</span> Mã OTP — 6 chữ số</div>
+          <div class="otp-cells">
+            <input class="otp-cell" type="text" maxlength="1" inputmode="numeric" data-i="0">
+            <input class="otp-cell" type="text" maxlength="1" inputmode="numeric" data-i="1">
+            <input class="otp-cell" type="text" maxlength="1" inputmode="numeric" data-i="2">
+            <input class="otp-cell" type="text" maxlength="1" inputmode="numeric" data-i="3">
+            <input class="otp-cell" type="text" maxlength="1" inputmode="numeric" data-i="4">
+            <input class="otp-cell" type="text" maxlength="1" inputmode="numeric" data-i="5">
+          </div>
+        </div>
+        <div class="win-msg" id="winMsg"></div>
+        <div class="win-prog" id="winProg"><div class="win-prog-fill" id="winProgFill"></div></div>
+        <div class="win-foot">
+          <button class="btn btn-ghost" onclick="doReset()">ESC &nbsp;Hủy</button>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-primary" id="btnMain" onclick="doSubmit()">↵ &nbsp;Đăng nhập</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="statusbar">
+  <div class="sb-seg"><div class="sb-dot"></div><span class="sb-accent">ONLINE</span></div>
+  <div class="sb-seg">API: <span class="sb-accent">localhost:8000</span></div>
+  <div class="sb-seg">DB: <span class="sb-accent">PostgreSQL / kt_baochi</span></div>
+  <div class="sb-seg">Queue: <span class="sb-accent">RabbitMQ</span></div>
+  <div class="sb-seg" id="sbDate">--/--/----</div>
+  <div class="sb-seg" id="sbTime">--:--:--</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── CLOCK ── */
+function tick(){
+  var now=new Date(), p=function(n){return String(n).padStart(2,'0');};
+  var d=document.getElementById('sbDate'), t=document.getElementById('sbTime');
+  if(d) d.textContent=p(now.getDate())+'/'+p(now.getMonth()+1)+'/'+now.getFullYear();
+  if(t) t.textContent=p(now.getHours())+':'+p(now.getMinutes())+':'+p(now.getSeconds());
+}
+setInterval(tick,1000); tick();
+
+/* ── CANVAS SIGNALS ── */
+var cv=document.getElementById('bgCanvas');
+var ctx=cv.getContext('2d');
+var W=0,H=0;
+function resize(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
+resize();
+window.addEventListener('resize',resize);
+
+/*
+  Tín hiệu điện: chạy trái→phải hoặc phải→trái theo đường GẤP KHÚC RÕ NÉT.
+  Path gồm các đoạn THẲNG nối nhau bởi các GÓC VUÔNG / GÓC NHỌN (không cong).
+  Không dùng bezier. Mỗi bẻ cua là góc đột ngột.
+  Vệt đuôi ngắn (20-35px). Tốc độ mỗi signal khác nhau nhiều.
+*/
+
+var COLORS=[
+  {r:59, g:130,b:246},   /* accent blue  */
+  {r:6,  g:182,b:212},   /* cyan         */
+  {r:16, g:185,b:129},   /* green        */
+  {r:139,g:92, b:246}    /* purple       */
+];
+
+function rnd(a,b){ return a+Math.random()*(b-a); }
+function ri(a,b) { return Math.floor(rnd(a,b+1)); }
+
+function mkSignal(){
+  var fromLeft = Math.random()<0.5;
+  var sx = fromLeft ? 0 : W;
+  var ex = fromLeft ? W : 0;
+  var dir = fromLeft ? 1 : -1;   /* +1 = đi sang phải, -1 = sang trái */
+
+  /* Y khởi đầu: tránh nav và statusbar */
+  var sy = rnd(60, H-40);
+
+  /*
+    Tạo path GẤP KHÚC:
+    - Mỗi segment là đoạn NGANG hoặc DỌNG, xen kẽ nhau
+    - Segment ngang: dx lớn (di chuyển theo hướng chính), dy=0
+    - Segment dọc: dx=0, dy = bước nhảy đột ngột nhỏ (10-40px)
+    - Tổng dx ngang = W (đi hết từ cạnh này sang cạnh kia)
+    - Số lần bẻ cua: 2-5 lần
+  */
+  var turns = ri(2,5);
+  var pts = [{x:sx, y:sy}];
+  var cx=sx, cy=sy;
+
+  /* Chia tổng chiều ngang thành (turns+1) đoạn */
+  var totalDX = Math.abs(ex-sx);
+  /* Mỗi đoạn ngang có chiều dài ngẫu nhiên, tổng = totalDX */
+  var hSegs=[];
+  var rem=totalDX;
+  for(var i=0;i<turns;i++){
+    /* Mỗi đoạn ngang tối thiểu 15% tổng, tối đa là phần còn lại trừ 15%*(turns-i) */
+    var minSeg=totalDX*0.10;
+    var maxSeg=rem-minSeg*(turns-i);
+    var seg=rnd(minSeg, Math.max(minSeg+1,maxSeg));
+    hSegs.push(seg);
+    rem-=seg;
+  }
+  hSegs.push(rem); /* đoạn cuối lấy phần còn lại */
+
+  for(var k=0;k<hSegs.length;k++){
+    /* Đoạn ngang */
+    cx += dir*hSegs[k];
+    cx = Math.max(0, Math.min(W, cx));
+    pts.push({x:cx, y:cy});
+
+    /* Bẻ cua dọc (trừ đoạn cuối) */
+    if(k < hSegs.length-1){
+      var jump = rnd(10,40) * (Math.random()<0.5?1:-1);
+      cy = Math.max(60, Math.min(H-40, cy+jump));
+      pts.push({x:cx, y:cy});
+    }
+  }
+
+  /* Tính tổng chiều dài path */
+  var totalLen=0;
+  for(var j=1;j<pts.length;j++){
+    var ddx=pts[j].x-pts[j-1].x, ddy=pts[j].y-pts[j-1].y;
+    totalLen+=Math.sqrt(ddx*ddx+ddy*ddy);
+  }
+
+  var col   = COLORS[ri(0,COLORS.length-1)];
+  var alpha = rnd(0.5,0.85);
+  var tailL = rnd(18,36);          /* vệt ngắn: 18-36px */
+  var speed = rnd(3,14);           /* tốc độ: cái nhanh cái chậm rõ rệt */
+
+  return { pts:pts, totalLen:totalLen, progress:0, tailLen:tailL, speed:speed, col:col, alpha:alpha };
+}
+
+/* Lấy điểm tọa độ theo khoảng cách dọc path */
+function ptAt(pts, dist){
+  var rem=Math.max(0,dist);
+  for(var i=1;i<pts.length;i++){
+    var ddx=pts[i].x-pts[i-1].x, ddy=pts[i].y-pts[i-1].y;
+    var len=Math.sqrt(ddx*ddx+ddy*ddy);
+    if(rem<=len){ var t=rem/len; return {x:pts[i-1].x+ddx*t, y:pts[i-1].y+ddy*t}; }
+    rem-=len;
+  }
+  return {x:pts[pts.length-1].x, y:pts[pts.length-1].y};
+}
+
+/* Vẽ signal: trail ngắn mờ dần + head dot sáng */
+function drawSig(s){
+  var c=s.col, head=s.progress, tail=Math.max(0,head-s.tailLen);
+  /* Trail: vài đoạn nhỏ, opacity tăng dần về đầu */
+  var steps=8;
+  for(var i=0;i<steps;i++){
+    var d0=tail+(head-tail)*(i/steps);
+    var d1=tail+(head-tail)*((i+1)/steps);
+    var p0=ptAt(s.pts,d0), p1=ptAt(s.pts,d1);
+    var a=(i/steps)*s.alpha;
+    ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y);
+    ctx.strokeStyle='rgba('+c.r+','+c.g+','+c.b+','+a+')';
+    ctx.lineWidth=1.2; ctx.stroke();
+  }
+  /* Head: điểm sáng chính */
+  var hp=ptAt(s.pts,head);
+  ctx.beginPath(); ctx.arc(hp.x,hp.y,2,0,Math.PI*2);
+  ctx.fillStyle='rgba('+c.r+','+c.g+','+c.b+','+s.alpha+')';
+  ctx.fill();
+  /* Điểm trắng nhỏ trên đầu — tạo cảm giác điện áp */
+  ctx.beginPath(); ctx.arc(hp.x,hp.y,0.9,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,'+(s.alpha*0.85)+')';
+  ctx.fill();
+}
+
+/* Grid tĩnh rất mờ */
+function drawGrid(){
+  ctx.strokeStyle='rgba(255,255,255,0.025)'; ctx.lineWidth=1;
+  for(var x=0;x<W;x+=60){ ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke(); }
+  for(var y=0;y<H;y+=44){ ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke(); }
+}
+
+/* Pool signals — spawn batch 1-5 con, delay ngẫu nhiên */
+var pool=[];
+function spawnBatch(){
+  var n=ri(1,5);
+  for(var k=0;k<n;k++) pool.push(mkSignal());
+  setTimeout(spawnBatch, rnd(600,2200));
+}
+spawnBatch();
+
+function frame(){
+  ctx.clearRect(0,0,W,H);
+  drawGrid();
+  for(var i=pool.length-1;i>=0;i--){
+    var s=pool[i];
+    drawSig(s);
+    s.progress+=s.speed;
+    if(s.progress>s.totalLen+s.tailLen) pool.splice(i,1);
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+
+/* ── FORM LOGIC ── */
+var STEP='login';
+function msg(text,type){ var el=document.getElementById('winMsg'); el.textContent=text; el.className='win-msg show '+(type||'ok'); }
+function clearMsg(){ document.getElementById('winMsg').className='win-msg'; }
+function prog(show,pct){ var bar=document.getElementById('winProg'),fill=document.getElementById('winProgFill'); if(show){bar.className='win-prog show';fill.style.width=pct+'%';}else{bar.className='win-prog';fill.style.width='0%';} }
+
+window.doSubmit=function(){
+  if(STEP==='login'){
+    var u=document.getElementById('inp-user').value.trim();
+    var p=document.getElementById('inp-pass').value.trim();
+    if(!u||!p){ msg('Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.','err'); return; }
+    clearMsg();
+    var btn=document.getElementById('btnMain');
+    btn.disabled=true; btn.textContent='Đang xác thực…';
+    prog(true,20);
+    setTimeout(function(){prog(true,65);},300);
+    setTimeout(function(){prog(true,100);},700);
+    setTimeout(function(){
+      prog(false,0); btn.disabled=false; STEP='otp';
+      document.getElementById('loginFields').style.display='none';
+      document.getElementById('otpSection').className='otp-section show';
+      btn.textContent='↵  Xác nhận OTP';
+      msg('Xác thực thành công. Nhập mã OTP đã gửi về email.','ok');
+      document.querySelector('.otp-cell[data-i="0"]').focus();
+    },900);
+  } else {
+    var cells=document.querySelectorAll('.otp-cell'), otp='';
+    cells.forEach(function(c){otp+=c.value;});
+    if(otp.length<6){ msg('Nhập đủ 6 chữ số OTP.','err'); return; }
+    clearMsg();
+    var btn=document.getElementById('btnMain');
+    btn.disabled=true; btn.textContent='Đang xác minh…';
+    prog(true,40);
+    setTimeout(function(){prog(true,100);},500);
+    setTimeout(function(){
+      prog(false,0); btn.disabled=false;
+      msg('Đăng nhập thành công. Đang khởi động hệ thống…','ok');
+      btn.textContent='✓  Thành công';
+    },900);
+  }
+};
+
+window.doReset=function(){
+  STEP='login';
+  document.getElementById('inp-user').value='';
+  document.getElementById('inp-pass').value='';
+  document.getElementById('loginFields').style.display='';
+  document.getElementById('otpSection').className='otp-section';
+  document.getElementById('btnMain').textContent='↵  Đăng nhập';
+  clearMsg(); prog(false,0);
+  document.getElementById('inp-user').focus();
+};
+
+window.doResend=function(){ msg('Đã gửi lại OTP. Kiểm tra email.','ok'); };
+
+var otpCells=document.querySelectorAll('.otp-cell');
+otpCells.forEach(function(cell,idx){
+  cell.addEventListener('input',function(e){
+    var v=e.target.value.replace(/[^0-9]/g,''); e.target.value=v;
+    if(v&&idx<5) otpCells[idx+1].focus();
+  });
+  cell.addEventListener('keydown',function(e){
+    if(e.key==='Backspace'&&!cell.value&&idx>0) otpCells[idx-1].focus();
+    if(e.key==='Enter') window.doSubmit();
+  });
+  cell.addEventListener('paste',function(e){
+    e.preventDefault();
+    var raw=(e.clipboardData||window.clipboardData).getData('text').replace(/[^0-9]/g,'');
+    for(var k=0;k<6&&k<raw.length;k++) otpCells[k].value=raw[k];
+    otpCells[Math.min(raw.length,5)].focus();
+  });
+});
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape') window.doReset();
+  if(e.key==='F1'){e.preventDefault();document.getElementById('inp-user').focus();}
+  if(e.key==='F2'){e.preventDefault();document.getElementById('inp-pass').focus();}
+  if(e.key==='Enter'){
+    var t=e.target;
+    if(t===document.getElementById('inp-user')) document.getElementById('inp-pass').focus();
+    else if(t===document.getElementById('inp-pass')) window.doSubmit();
+  }
+});
+
+document.getElementById('inp-user').focus();
+
+})();
+</script>
+</body>
+</html>

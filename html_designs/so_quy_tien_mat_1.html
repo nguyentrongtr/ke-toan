@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sổ Quỹ Tiền Mặt — S11-H</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f1a;--bg2:#111827;--bg3:#1a2235;--bg4:#212d42;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#e8edf5;--text2:#8fa0bc;--text3:#5a6b85;
+  --accent:#3b82f6;--accent2:#60a5fa;
+  --green:#10b981;--green2:#34d399;
+  --red:#ef4444;--red2:#f87171;
+  --yellow:#f59e0b;--yellow2:#fbbf24;
+  --cyan:#06b6d4;--purple:#8b5cf6;--orange:#f97316;
+  --font:'Be Vietnam Pro',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --nav-h:52px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:13px;display:flex;flex-direction:column}
+
+/* ── NAV ── */
+nav{height:var(--nav-h);background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:4px;flex-shrink:0;position:relative;z-index:100}
+.nav-logo{display:flex;align-items:center;gap:8px;margin-right:20px;text-decoration:none}
+.nav-logo-icon{width:28px;height:28px;background:linear-gradient(135deg,var(--accent),var(--purple));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.nav-logo-text{font-size:13px;font-weight:700;color:var(--text);line-height:1.1}
+.nav-logo-sub{font-size:9px;font-weight:400;color:var(--text3);letter-spacing:.5px}
+.nav-sep{width:1px;height:24px;background:var(--border);margin:0 8px}
+.nav-item{height:32px;padding:0 10px;border-radius:6px;font-size:12.5px;font-weight:500;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap;border:none;background:transparent;position:relative;font-family:var(--font)}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:rgba(59,130,246,.15);color:var(--accent2)}
+.nav-item .badge{background:var(--red);color:#fff;font-size:9px;font-weight:700;border-radius:8px;padding:1px 5px;min-width:16px;text-align:center}
+.nav-dropdown{position:relative}
+.nav-dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:180px;z-index:999;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:6px;box-shadow:0 20px 40px rgba(0,0,0,.5);margin-top:0}
+.nav-dropdown-menu::before{content:'';position:absolute;top:-8px;left:0;right:0;height:8px}
+.nav-dropdown:hover .nav-dropdown-menu{display:block}
+.nav-dropdown-item{padding:7px 10px;border-radius:5px;font-size:12px;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .1s}
+.nav-dropdown-item:hover{background:var(--bg4);color:var(--text)}
+.nav-dropdown-item .dot{width:6px;height:6px;border-radius:50%}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav-period{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:0 10px;height:30px;font-size:12px;color:var(--text2);cursor:pointer}
+.nav-period:hover{border-color:var(--border2);color:var(--text)}
+.nav-btn{width:30px;height:30px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:14px;transition:all .15s;position:relative}
+.nav-btn:hover{background:var(--bg4);color:var(--text)}
+.nav-btn .notif-dot{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--red);border:1.5px solid var(--bg2)}
+.nav-user{display:flex;align-items:center;gap:7px;padding:0 8px;height:30px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;cursor:pointer}
+.nav-user:hover{border-color:var(--border2)}
+.nav-avatar{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff}
+.nav-username{font-size:12px;font-weight:500;color:var(--text2)}
+
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 20px 24px;scrollbar-width:thin;scrollbar-color:var(--bg4) transparent}
+.content::-webkit-scrollbar{width:4px}
+.content::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:4px}
+
+/* ── PAGE HEADER ── */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.page-title{font-size:17px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.page-tag{font-size:9.5px;font-weight:600;letter-spacing:.8px;background:rgba(59,130,246,.15);color:var(--accent2);border:1px solid rgba(59,130,246,.3);padding:2px 7px;border-radius:4px;font-family:var(--mono)}
+.page-sub{font-size:11.5px;color:var(--text3);margin-top:3px}
+.page-actions{display:flex;gap:7px;align-items:center}
+
+/* ── BUTTON ── */
+.btn{height:28px;padding:0 11px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px;border:none;transition:all .15s;font-family:var(--font);white-space:nowrap}
+.btn-ghost{background:var(--bg3);color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--text);border-color:var(--border2)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#2563eb}
+.btn-green{background:rgba(16,185,129,.15);color:var(--green2);border:1px solid rgba(16,185,129,.25)}
+.btn-green:hover{background:rgba(16,185,129,.25)}
+.btn-red{background:rgba(239,68,68,.15);color:var(--red2);border:1px solid rgba(239,68,68,.25)}
+.btn-red:hover{background:rgba(239,68,68,.22)}
+
+/* ── KPI ROW ── */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent)}
+.kpi-accent{position:absolute;top:0;right:0;width:3px;height:100%;border-radius:0 10px 10px 0}
+.kpi-label{font-size:10px;font-weight:600;letter-spacing:.6px;color:var(--text3);text-transform:uppercase;margin-bottom:7px}
+.kpi-value{font-size:22px;font-weight:800;font-family:var(--mono);color:var(--text);line-height:1;margin-bottom:5px}
+.kpi-value .unit{font-size:11px;font-weight:500;color:var(--text3);margin-left:2px}
+.kpi-meta{font-size:10.5px;color:var(--text3)}
+.up{color:var(--green2)}.down{color:var(--red2)}.warn{color:var(--yellow2)}
+.prog-bar{height:4px;background:var(--bg4);border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.prog-fill{height:100%;border-radius:4px}
+
+/* ── MAIN GRID ── */
+.main-grid{display:grid;grid-template-columns:1fr 308px;gap:12px;margin-bottom:12px}
+
+/* ── CARD ── */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent)}
+.section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-hdr h3{font-size:13px;font-weight:600;color:var(--text)}
+.section-link{font-size:11px;color:var(--text3);cursor:pointer;text-decoration:none}
+.section-link:hover{color:var(--accent2)}
+
+/* ── TOOLBAR ── */
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{display:flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid;cursor:pointer;transition:all .15s}
+.chip.all{color:var(--accent2);border-color:rgba(59,130,246,.4);background:rgba(59,130,246,.1)}
+.chip.thu{color:var(--green2);border-color:rgba(16,185,129,.3);background:transparent}
+.chip.thu:hover{background:rgba(16,185,129,.1)}
+.chip.chi{color:var(--red2);border-color:rgba(239,68,68,.3);background:transparent}
+.chip.chi:hover{background:rgba(239,68,68,.08)}
+.chip.ck{color:var(--yellow2);border-color:rgba(245,158,11,.3);background:transparent}
+.chip.ck:hover{background:rgba(245,158,11,.08)}
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.search-box{flex:1;display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:0 10px;height:30px}
+.search-box input{background:transparent;border:none;outline:none;color:var(--text);font-size:12px;width:100%;font-family:var(--font)}
+.search-box input::placeholder{color:var(--text3)}
+.filter-btn{height:30px;padding:0 10px;border-radius:6px;font-size:11.5px;font-weight:500;background:var(--bg3);color:var(--text2);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:5px;font-family:var(--font);white-space:nowrap}
+.filter-btn:hover{border-color:var(--border2);color:var(--text)}
+.filter-btn.active{background:rgba(59,130,246,.12);color:var(--accent2);border-color:rgba(59,130,246,.3)}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{text-align:right;padding:7px 10px;font-size:9.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);white-space:nowrap}
+thead th.L{text-align:left}
+tbody td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle;text-align:right;font-family:var(--mono);font-size:11.5px}
+tbody td.L{text-align:left;font-family:var(--font);font-size:12px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.tbl-num{color:var(--accent2);font-weight:600;cursor:pointer;font-size:11.5px}
+.tbl-num:hover{text-decoration:underline}
+.t-thu{color:var(--green2);font-weight:700}
+.t-chi{color:var(--red2);font-weight:700}
+.t-ton{color:var(--text);font-weight:700}
+.t-ton.neg{color:var(--yellow2)}
+.t-dash{color:var(--text3)}
+.ct-name{color:var(--text);font-weight:500;display:block}
+.ct-sub{font-size:10.5px;color:var(--text3);display:block;margin-top:1px}
+.tk-code{color:var(--text3);font-family:var(--mono);font-size:11px}
+.date-col{color:var(--text3);font-family:var(--mono);font-size:11px}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:600;font-family:var(--mono)}
+.badge.duyet{background:rgba(16,185,129,.15);color:var(--green2)}
+.badge.cho{background:rgba(245,158,11,.15);color:var(--yellow2)}
+.badge.nhap{background:rgba(90,107,133,.12);color:var(--text3)}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* ── TFOOT ── */
+tfoot td{padding:9px 10px;font-size:11.5px;font-weight:700;font-family:var(--mono);border-top:1px solid var(--border2);text-align:right}
+tfoot td.L{text-align:left;color:var(--text3);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:.3px}
+tfoot td.t-thu{color:var(--green2)}
+tfoot td.t-chi{color:var(--red2)}
+tfoot td.t-ton{color:var(--accent2)}
+
+/* ── SIDEBAR ── */
+.sidebar{display:flex;flex-direction:column;gap:12px}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.info-label{font-size:11px;color:var(--text3)}
+.info-val{font-size:12px;font-weight:600;font-family:var(--mono);color:var(--text)}
+.divider{height:1px;background:var(--border);margin:10px 0}
+
+/* ── MINI CHART ── */
+.mini-chart{display:flex;flex-direction:column;gap:5px}
+.bar-row{display:flex;align-items:center;gap:6px}
+.bar-label{font-size:10px;color:var(--text3);width:20px;text-align:right;font-family:var(--mono)}
+.bar-track{flex:1;height:5px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px}
+.bar-val{font-size:10px;font-family:var(--mono);color:var(--text3);width:40px;text-align:right}
+
+/* ── ALERT ── */
+.alert-item{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.alert-item:last-child{border-bottom:none;padding-bottom:0}
+.alert-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.alert-text{font-size:11.5px;color:var(--text2);flex:1;line-height:1.5}
+.alert-text strong{color:var(--text)}
+.alert-time{font-size:10px;color:var(--text3);white-space:nowrap;font-family:var(--mono)}
+
+/* ── SIG BOX ── */
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sig-box{text-align:center;padding:10px 6px;border:1px solid var(--border);border-radius:8px}
+.sig-role{font-size:9.5px;color:var(--text3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.sig-name{font-size:12px;font-style:italic;color:var(--text3);margin-bottom:3px}
+.sig-who{font-size:10px;color:var(--text3)}
+
+.export-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">KT</div>
+    <div>
+      <div class="nav-logo-text">Kế toán Báo chí</div>
+      <div class="nav-logo-sub">TT24/2024/TT-BTC</div>
+    </div>
+  </a>
+  <div class="nav-sep"></div>
+
+  <button class="nav-item">⊞ Dashboard</button>
+
+  <div class="nav-dropdown">
+    <button class="nav-item">🗂 Quản trị ▾</button>
+    <div class="nav-dropdown-menu">
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--accent)"></span>Tham số hệ thống</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--accent)"></span>Tháng hoạt động</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--accent)"></span>Hệ thống tài khoản</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--accent)"></span>Quản lý người dùng</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--accent)"></span>Phân quyền</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--accent)"></span>Danh mục NCC / KH / NV</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--accent)"></span>Khai báo tỉ giá</div>
+    </div>
+  </div>
+
+  <div class="nav-dropdown">
+    <button class="nav-item">📒 Kế toán TH ▾</button>
+    <div class="nav-dropdown-menu">
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--purple)"></span>Phiếu hạch toán</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--purple)"></span>Bút toán cuối kỳ</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--purple)"></span>Sổ nhật ký chung</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--purple)"></span>Sổ cái / Chi tiết TK</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--purple)"></span>Bảng cân đối TK</div>
+    </div>
+  </div>
+
+  <div class="nav-dropdown">
+    <button class="nav-item active">💵 Vốn bằng tiền ▾</button>
+    <div class="nav-dropdown-menu">
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--green)"></span>Phiếu thu</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--green)"></span>Phiếu chi / UNC</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--green)"></span>Tạm ứng</div>
+      <div class="nav-dropdown-item" style="background:rgba(59,130,246,0.1);color:var(--accent2)"><span class="dot" style="background:var(--accent2)"></span>Sổ quỹ</div>
+    </div>
+  </div>
+
+  <div class="nav-dropdown">
+    <button class="nav-item">🛒 Mua / Bán ▾</button>
+    <div class="nav-dropdown-menu">
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--orange)"></span>Phiếu mua hàng</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--orange)"></span>Hóa đơn bán hàng</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--orange)"></span>Công nợ phải trả</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--orange)"></span>Công nợ phải thu</div>
+    </div>
+  </div>
+
+  <div class="nav-dropdown">
+    <button class="nav-item">📦 Kho / TSCĐ ▾</button>
+    <div class="nav-dropdown-menu">
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--cyan)"></span>Phiếu nhập / xuất kho</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--cyan)"></span>Tồn kho hiện tại</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--cyan)"></span>Danh mục TSCĐ</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--cyan)"></span>Tính khấu hao</div>
+    </div>
+  </div>
+
+  <div class="nav-dropdown">
+    <button class="nav-item">🗞 Báo chí ▾</button>
+    <div class="nav-dropdown-menu">
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--yellow)"></span>Phát hành báo</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--yellow)"></span>Doanh thu quảng cáo</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--yellow)"></span>Quỹ công đoàn</div>
+    </div>
+  </div>
+
+  <div class="nav-dropdown">
+    <button class="nav-item">📊 Báo cáo ▾</button>
+    <div class="nav-dropdown-menu">
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--red)"></span>BCTC — B01/B02</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--red)"></span>Thuế GTGT</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--red)"></span>Phân tích chi phí</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--red)"></span>Phân tích lãi lỗ</div>
+      <div class="nav-dropdown-item"><span class="dot" style="background:var(--red)"></span>Dashboard KPI</div>
+    </div>
+  </div>
+
+  <button class="nav-item">⚙ Tiện ích <span class="badge">3</span></button>
+
+  <div class="nav-right">
+    <div class="nav-period">📅 Tháng 5/2025 ▾</div>
+    <div class="nav-btn">🔔<div class="notif-dot"></div></div>
+    <div class="nav-btn">🔍</div>
+    <div class="nav-user">
+      <div class="nav-avatar">NG</div>
+      <span class="nav-username">Nguyễn Văn An</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── CONTENT ── -->
+<div class="content">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <div class="page-title">
+        Sổ Quỹ Tiền Mặt
+        <span class="page-tag">S11-H</span>
+        <span class="page-tag" style="background:rgba(16,185,129,.12);color:var(--green2);border-color:rgba(16,185,129,.3)">TK 111</span>
+        <span class="page-tag" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.3)">VND</span>
+      </div>
+      <div class="page-sub">Tháng 5/2025 · Quỹ chính — Tòa soạn · Thủ quỹ: Lê Thị Hoa</div>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-ghost">⬇ Xuất Excel</button>
+      <button class="btn btn-ghost">🖨 In sổ quỹ</button>
+      <div class="nav-sep"></div>
+      <button class="btn btn-green">+ Phiếu thu</button>
+      <button class="btn btn-red">− Phiếu chi</button>
+    </div>
+  </div>
+
+  <!-- KPI ROW -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-accent" style="background:var(--accent)"></div>
+      <div class="kpi-label">💰 Tồn đầu kỳ</div>
+      <div class="kpi-value">45,200<span class="unit">K</span></div>
+      <div class="kpi-meta" style="color:var(--text3)">Số dư ngày 01/05/2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-accent" style="background:var(--green)"></div>
+      <div class="kpi-label"><span style="color:var(--green2)">▲</span> Tổng nhập quỹ</div>
+      <div class="kpi-value" style="color:var(--green2)">312,750<span class="unit">K</span></div>
+      <div class="kpi-meta"><span class="up">↑ 8.4%</span>&nbsp;so cùng kỳ năm trước</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-accent" style="background:var(--red)"></div>
+      <div class="kpi-label"><span style="color:var(--red2)">▼</span> Tổng xuất quỹ</div>
+      <div class="kpi-value" style="color:var(--red2)">287,440<span class="unit">K</span></div>
+      <div class="kpi-meta"><span class="warn">↑ 5.1%</span>&nbsp;so cùng kỳ năm trước</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-accent" style="background:var(--cyan)"></div>
+      <div class="kpi-label">🏦 Tồn cuối kỳ</div>
+      <div class="kpi-value" style="color:var(--accent2)">70,510<span class="unit">K</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:62%;background:linear-gradient(90deg,var(--cyan),var(--accent))"></div></div>
+      <div class="kpi-meta"><span style="color:var(--cyan)">62%</span>&nbsp;hạn mức quỹ (114 Tr)</div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- LEFT: SỔ GIAO DỊCH -->
+    <div class="card">
+      <div class="section-hdr">
+        <h3>Giao dịch tháng 5/2025</h3>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:11px;color:var(--text3);font-family:var(--mono)">47 dòng / 11 hiển thị</span>
+          <a class="section-link">Xem tất cả →</a>
+        </div>
+      </div>
+
+      <div class="chip-row">
+        <div class="chip all">● Tất cả (47)</div>
+        <div class="chip thu">▲ Thu (22)</div>
+        <div class="chip chi">▼ Chi (25)</div>
+        <div class="chip ck">↔ Nội bộ (0)</div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span style="color:var(--text3);font-size:13px">🔍</span>
+          <input placeholder="Số PT/PC, người nộp/nhận, diễn giải...">
+        </div>
+        <button class="filter-btn">📅 01/05 – 31/05</button>
+        <button class="filter-btn active">✓ Đã duyệt</button>
+        <button class="filter-btn">Tất cả trạng thái</button>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="L" style="width:52px">Ngày GS</th>
+              <th class="L" style="width:72px">Số CT</th>
+              <th class="L">Đối tượng / Diễn giải</th>
+              <th class="L" style="width:60px">TK ĐƯ</th>
+              <th style="width:90px">Nhập quỹ (K)</th>
+              <th style="width:90px">Xuất quỹ (K)</th>
+              <th style="width:90px">Tồn quỹ (K)</th>
+              <th class="L" style="width:92px">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="L date-col">01/05</td>
+              <td class="L"><span class="tbl-num">PT0208</span></td>
+              <td class="L"><span class="ct-name">Cty CP TT ABC</span><span class="ct-sub">Thu QC báo giấy T5 theo HĐ-48/2025</span></td>
+              <td class="L tk-code">511</td>
+              <td class="t-thu">+15,000</td>
+              <td class="t-dash">—</td>
+              <td class="t-ton">60,200</td>
+              <td class="L"><span class="badge duyet"><span class="badge-dot"></span>Đã duyệt</span></td>
+            </tr>
+            <tr>
+              <td class="L date-col">02/05</td>
+              <td class="L"><span class="tbl-num">PC0181</span></td>
+              <td class="L"><span class="ct-name">Nguyễn Thị Lan</span><span class="ct-sub">Tạm ứng công tác phí Hà Nội T5</span></td>
+              <td class="L tk-code">141</td>
+              <td class="t-dash">—</td>
+              <td class="t-chi">-3,500</td>
+              <td class="t-ton">56,700</td>
+              <td class="L"><span class="badge duyet"><span class="badge-dot"></span>Đã duyệt</span></td>
+            </tr>
+            <tr>
+              <td class="L date-col">05/05</td>
+              <td class="L"><span class="tbl-num">PT0209</span></td>
+              <td class="L"><span class="ct-name">ĐL Phát hành MN</span><span class="ct-sub">Thanh toán tiền báo kỳ 04/2025</span></td>
+              <td class="L tk-code">131</td>
+              <td class="t-thu">+28,500</td>
+              <td class="t-dash">—</td>
+              <td class="t-ton">85,200</td>
+              <td class="L"><span class="badge duyet"><span class="badge-dot"></span>Đã duyệt</span></td>
+            </tr>
+            <tr>
+              <td class="L date-col">07/05</td>
+              <td class="L"><span class="tbl-num">PC0182</span></td>
+              <td class="L"><span class="ct-name">Nhà in Tiến Bộ</span><span class="ct-sub">Thanh toán in ấn kỳ 18–20/05/2025</span></td>
+              <td class="L tk-code">331</td>
+              <td class="t-dash">—</td>
+              <td class="t-chi">-42,100</td>
+              <td class="t-ton">43,100</td>
+              <td class="L"><span class="badge duyet"><span class="badge-dot"></span>Đã duyệt</span></td>
+            </tr>
+            <tr>
+              <td class="L date-col">10/05</td>
+              <td class="L"><span class="tbl-num">PC0183</span></td>
+              <td class="L"><span class="ct-name">Chi lương tháng 4</span><span class="ct-sub">Lương CBCNV tháng 4/2025 (178 người)</span></td>
+              <td class="L tk-code">334</td>
+              <td class="t-dash">—</td>
+              <td class="t-chi">-120,500</td>
+              <td class="t-ton neg">-77,400</td>
+              <td class="L"><span class="badge duyet"><span class="badge-dot"></span>Đã duyệt</span></td>
+            </tr>
+            <tr style="background:rgba(59,130,246,.03)">
+              <td class="L date-col">12/05</td>
+              <td class="L"><span class="tbl-num">PT0210</span></td>
+              <td class="L"><span class="ct-name">Rút MB Bank bổ sung quỹ</span><span class="ct-sub">Rút tiền NH bổ sung quỹ tiền mặt</span></td>
+              <td class="L tk-code">112</td>
+              <td class="t-thu">+150,000</td>
+              <td class="t-dash">—</td>
+              <td class="t-ton">72,600</td>
+              <td class="L"><span class="badge duyet"><span class="badge-dot"></span>Đã duyệt</span></td>
+            </tr>
+            <tr>
+              <td class="L date-col">15/05</td>
+              <td class="L"><span class="tbl-num">PC0184</span></td>
+              <td class="L"><span class="ct-name">VP & Điện nước T5</span><span class="ct-sub">Chi phí văn phòng, điện, nước tháng 5</span></td>
+              <td class="L tk-code">642</td>
+              <td class="t-dash">—</td>
+              <td class="t-chi">-8,900</td>
+              <td class="t-ton">63,700</td>
+              <td class="L"><span class="badge duyet"><span class="badge-dot"></span>Đã duyệt</span></td>
+            </tr>
+            <tr>
+              <td class="L date-col">18/05</td>
+              <td class="L"><span class="tbl-num">PT0211</span></td>
+              <td class="L"><span class="ct-name">Online Media JSC</span><span class="ct-sub">Thu QC digital tháng 5/2025</span></td>
+              <td class="L tk-code">511</td>
+              <td class="t-thu">+22,000</td>
+              <td class="t-dash">—</td>
+              <td class="t-ton">85,700</td>
+              <td class="L"><span class="badge duyet"><span class="badge-dot"></span>Đã duyệt</span></td>
+            </tr>
+            <tr>
+              <td class="L date-col">22/05</td>
+              <td class="L"><span class="tbl-num">PC0185</span></td>
+              <td class="L"><span class="ct-name">Trần Văn Bình</span><span class="ct-sub">Hoàn tạm ứng công tác phí T4</span></td>
+              <td class="L tk-code">141</td>
+              <td class="t-dash">—</td>
+              <td class="t-chi">-4,200</td>
+              <td class="t-ton">81,500</td>
+              <td class="L"><span class="badge cho"><span class="badge-dot"></span>Chờ duyệt</span></td>
+            </tr>
+            <tr>
+              <td class="L date-col">25/05</td>
+              <td class="L"><span class="tbl-num">PT0212</span></td>
+              <td class="L"><span class="ct-name">Nguyễn Văn A — NV002</span><span class="ct-sub">Thu lại tạm ứng chưa quyết toán</span></td>
+              <td class="L tk-code">141</td>
+              <td class="t-thu">+2,500</td>
+              <td class="t-dash">—</td>
+              <td class="t-ton">84,000</td>
+              <td class="L"><span class="badge cho"><span class="badge-dot"></span>Chờ duyệt</span></td>
+            </tr>
+            <tr>
+              <td class="L date-col">28/05</td>
+              <td class="L"><span class="tbl-num">PC0186</span></td>
+              <td class="L"><span class="ct-name">Nộp BHXH + BHYT T4</span><span class="ct-sub">Phần đơn vị đóng tháng 4/2025</span></td>
+              <td class="L tk-code">338</td>
+              <td class="t-dash">—</td>
+              <td class="t-chi">-13,490</td>
+              <td class="t-ton">70,510</td>
+              <td class="L"><span class="badge nhap"><span class="badge-dot"></span>Nháp</span></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4" class="L">Cộng phát sinh tháng 5/2025</td>
+              <td class="t-thu">+312,750</td>
+              <td class="t-chi">-287,440</td>
+              <td class="t-ton">70,510</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="export-row">
+        <button class="btn btn-ghost" style="font-size:11px">📤 Xuất danh sách</button>
+        <button class="btn btn-ghost" style="font-size:11px">📋 In bảng kê</button>
+        <button class="btn btn-ghost" style="font-size:11px">✅ Đối chiếu thủ quỹ</button>
+        <button class="btn btn-ghost" style="font-size:11px;margin-left:auto;color:var(--yellow2);border-color:rgba(245,158,11,.3)">🔒 Khóa sổ T5</button>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- TỔNG HỢP -->
+      <div class="card">
+        <div class="section-hdr"><h3>Tổng hợp quỹ</h3><span class="section-link">T5/2025</span></div>
+        <div class="info-row">
+          <span class="info-label">Tồn đầu kỳ</span>
+          <span class="info-val">45,200,000</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" style="color:var(--green2)">▲ Tổng nhập quỹ</span>
+          <span class="info-val" style="color:var(--green2)">312,750,000</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" style="color:var(--red2)">▼ Tổng xuất quỹ</span>
+          <span class="info-val" style="color:var(--red2)">287,440,000</span>
+        </div>
+        <div style="height:1px;background:var(--border2);margin:4px 0"></div>
+        <div class="info-row">
+          <span class="info-label" style="font-weight:600;color:var(--text2)">Tồn cuối kỳ (sổ)</span>
+          <span class="info-val" style="color:var(--accent2);font-size:14px">70,510,000</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Kiểm kê thực tế</span>
+          <span class="info-val" style="color:var(--yellow2)">Chưa kiểm kê</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Chênh lệch</span>
+          <span class="info-val" style="color:var(--text3)">—</span>
+        </div>
+
+        <div class="divider"></div>
+        <div style="font-size:10px;color:var(--text3);margin-bottom:8px;font-weight:600;letter-spacing:.5px;text-transform:uppercase">Thu/Chi 6 tháng gần nhất</div>
+        <div class="mini-chart">
+          <div class="bar-row">
+            <span class="bar-label">T12</span>
+            <div class="bar-track"><div class="bar-fill" style="width:55%;background:linear-gradient(90deg,var(--green),#0d9488)"></div></div>
+            <span class="bar-val" style="color:var(--green2)">+274Tr</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">T1</span>
+            <div class="bar-track"><div class="bar-fill" style="width:60%;background:linear-gradient(90deg,var(--red),#f97316)"></div></div>
+            <span class="bar-val" style="color:var(--red2)">-298Tr</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">T2</span>
+            <div class="bar-track"><div class="bar-fill" style="width:45%;background:linear-gradient(90deg,var(--green),#0d9488)"></div></div>
+            <span class="bar-val" style="color:var(--green2)">+223Tr</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">T3</span>
+            <div class="bar-track"><div class="bar-fill" style="width:62%;background:linear-gradient(90deg,var(--green),#0d9488)"></div></div>
+            <span class="bar-val" style="color:var(--green2)">+308Tr</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">T4</span>
+            <div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,var(--red),#f97316)"></div></div>
+            <span class="bar-val" style="color:var(--red2)">-285Tr</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" style="color:var(--accent2);font-weight:600">T5</span>
+            <div class="bar-track"><div class="bar-fill" style="width:63%;background:linear-gradient(90deg,var(--accent),var(--cyan))"></div></div>
+            <span class="bar-val" style="color:var(--accent2)">+313Tr</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CẢNH BÁO -->
+      <div class="card">
+        <div class="section-hdr"><h3>Lưu ý & Cảnh báo</h3><a class="section-link">Tất cả →</a></div>
+        <div class="alert-item">
+          <div class="alert-dot" style="background:var(--yellow2)"></div>
+          <div class="alert-text"><strong>PC0185, PC0186</strong> — 2 phiếu chi chờ KT trưởng ký duyệt</div>
+          <span class="alert-time">hôm nay</span>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot" style="background:var(--red2)"></div>
+          <div class="alert-text"><strong>10/05</strong> — Tồn quỹ âm <span style="color:var(--red2);font-weight:600">-77.4Tr</span> trước khi rút NH. Cần xem xét</div>
+          <span class="alert-time">10/05</span>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot" style="background:var(--accent2)"></div>
+          <div class="alert-text"><strong>Kiểm kê quỹ</strong> — Chưa thực hiện kiểm kê cuối tháng 5</div>
+          <span class="alert-time">31/05</span>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot" style="background:var(--green2)"></div>
+          <div class="alert-text"><strong>47/47 phiếu</strong> đã ghi sổ. Khớp nhật ký chung</div>
+          <span class="alert-time">01/06</span>
+        </div>
+      </div>
+
+      <!-- XÁC NHẬN -->
+      <div class="card">
+        <div class="section-hdr"><h3>Xác nhận khóa sổ tháng 5</h3></div>
+        <div class="sig-grid">
+          <div class="sig-box">
+            <div class="sig-role">Thủ quỹ</div>
+            <div class="sig-name">Chưa ký</div>
+            <div class="sig-who">Lê Thị Hoa</div>
+          </div>
+          <div class="sig-box">
+            <div class="sig-role">KT Trưởng</div>
+            <div class="sig-name">Chưa ký</div>
+            <div class="sig-who">Phạm Quốc Tuấn</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px;height:32px;font-size:12.5px">
+          🔒 Khóa sổ tháng 5/2025
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
